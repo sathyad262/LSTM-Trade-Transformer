@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 **A Parallel Hybrid LSTM-Transformer Approach with Dynamic Directional Volatility-Adjusted Loss for Multi-Asset, Multi-Temporal Cryptocurrency Forecasting**
 
 *Universidad Industrial de Santander (UIS) — Daniel Aguilar Navas · Ivan Augusto Camargo López · Nicolas Linares Rojas*
@@ -214,3 +215,7 @@ This work was submitted as a research paper following the **CVPR 2026** format. 
 ## 📜 License
 
 This project is for academic and research purposes. See individual library licenses for dependency terms.
+=======
+# LSTM-Trade-Transformer
+AI-powered cryptocurrency trading platform using LSTM, GRU, and Transformer models for market analysis, multi-horizon price forecasting, automated training, risk assessment, and intelligent trading signals with Binance integration.
+>>>>>>> origin/main

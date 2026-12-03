@@ -1,221 +1,476 @@
-<<<<<<< HEAD
-**A Parallel Hybrid LSTM-Transformer Approach with Dynamic Directional Volatility-Adjusted Loss for Multi-Asset, Multi-Temporal Cryptocurrency Forecasting**
+# LSTM Trade Transformer
 
-*Universidad Industrial de Santander (UIS) — Daniel Aguilar Navas · Ivan Augusto Camargo López · Nicolas Linares Rojas*
+### A Hybrid Transformer-LSTM-GRU Framework for Cryptocurrency Market Regime Classification, Price Movement Prediction, and Risk-Aware Algorithmic Trading
 
----
-
-## 📌 Overview
-
-This repository contains the full implementation of a novel deep learning framework for cryptocurrency price forecasting. The architecture combines **Bidirectional LSTMs** and **Transformer Encoders** in a parallel dual-stream design, fused through a **Bidirectional Cross-Attention** interaction layer.
-
-Key innovations include:
-
-- **Parallel Hybrid LSTM/GRU-Transformer** architecture that simultaneously captures local sequential patterns and global long-range dependencies.
-- **Directional Volatility-Adjusted (DVA) Loss** — a custom loss function coupling Huber-based magnitude estimation with a continuous directional penalty, dynamically scaled by the real-time **VIX index**.
-- **PACF-based context autotuning** using the Box-Jenkins methodology to determine the optimal look-back window from market volatility statistics.
-- **Chronological Walk-Forward Validation** across Daily, Hourly, and 15-Minute temporal resolutions to prevent data leakage.
-
-The framework was evaluated on **Bitcoin (BTC)**, **Ethereum (ETH)**, and **Solana (SOL)**, achieving consistent Mean Directional Accuracy (MDA) above the random-walk baseline (>50%).
+**Developed by Sathya D.**
 
 ---
 
-## 🏗️ Architecture
+## Overview
 
-<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/375c7170-2dd7-4d3e-851c-1952a8b6c4a7" />
+LSTM Trade Transformer is an AI-powered cryptocurrency market intelligence and algorithmic trading platform that combines deep learning, technical analysis, historical market data, and risk assessment to analyze cryptocurrency markets and generate predictive insights.
 
+The platform integrates **LSTM, GRU, and Transformer architectures** to capture sequential market patterns, long-range temporal dependencies, and complex price movements.
 
-The **Transformer stream** captures macro/global dependencies without distance-based degradation. The **BiLSTM stream** reinforces local temporal inductive biases. Cross-attention allows both streams to mutually enrich each other's representations before fusion.
+It is designed to support multiple cryptocurrency assets, market timeframes, and prediction horizons through an integrated model training and prediction environment.
 
----
+### Key Features
 
-## 📊 Results Summary
-
-### Standard Loss vs. DVA Loss (Bitcoin)
-
-| Timeframe | Model | RMSE (Std) | RMSE (DVA) | MDA (DVA) |
-|-----------|-------|-----------|-----------|----------|
-| Daily | Hybrid LSTM | $3,842.28 | **$2,928.20** | 51.53% |
-| Daily | Hybrid GRU | $3,369.85 | $2,928.38 | 51.45% |
-| Hourly | Hybrid GRU | $1,625.23 | $1,534.87 | 51.04% |
-| 15-Min | Hybrid GRU | $399.71 | **$351.03** | 51.15% |
-
-The DVA loss reduces RMSE by up to **~24–26%** compared to standard training objectives across all assets and timeframes.
-
-### Optimized Framework (PACF + Dynamic VIX Loss, H=1)
-
-| Timeframe | Best Model | RMSE | MAE | MDA |
-|-----------|-----------|------|-----|-----|
-| Daily | Hybrid GRU | $1,646.21 | $1,042.63 | 50.29% |
-| Hourly | Hybrid GRU | $723.68 | $503.45 | 50.44% |
-| 15-Min | Hybrid LSTM | $179.76 | $121.26 | **51.32%** |
+- **Hybrid Deep Learning:** LSTM, GRU, and Transformer-based architectures for cryptocurrency market analysis.
+- **Six Model Architectures:** Standalone LSTM, GRU, Transformer, Hybrid Transformer-LSTM, Hybrid Transformer-GRU, and Three-Stream Transformer-LSTM-GRU.
+- **Multi-Asset Analysis:** BTCUSDT, ETHUSDT, and BNBUSDT.
+- **Multi-Timeframe Analysis:** 15-minute, 1-hour, 4-hour, and daily market data.
+- **Multi-Horizon Forecasting:** 5-minute, 15-minute, and 30-minute prediction horizons.
+- **Automated Model Training:** Historical data preparation, feature engineering, model training, validation, and checkpoint management.
+- **Market Regime Classification:** Identify different market conditions using learned market patterns.
+- **Risk Assessment:** Analyze volatility, predicted price movement, and market conditions.
+- **Binance Integration:** Access cryptocurrency market data through Binance APIs.
+- **Interactive Dashboard:** Monitor market information, predictions, model performance, and trading signals.
 
 ---
 
-## 📁 Repository Structure
+## Architecture
 
+The platform uses a modular architecture consisting of a React frontend, FastAPI backend, historical data pipeline, deep learning models, and model registry.
+
+### Deep Learning Architectures
+
+| Model | Description |
+|---|---|
+| Standalone LSTM | Learns sequential dependencies in historical market data |
+| Standalone GRU | Captures temporal patterns using gated recurrent units |
+| Standalone Transformer | Learns long-range dependencies through self-attention |
+| Hybrid Transformer-LSTM | Combines Transformer attention with LSTM sequence learning |
+| Hybrid Transformer-GRU | Combines Transformer attention with GRU sequence learning |
+| Three-Stream Transformer-LSTM-GRU | Combines three learning streams for complementary temporal representations |
+
+### System Architecture
+
+```text
+             BINANCE MARKET DATA
+                     |
+                     v
+           HISTORICAL DATA ENGINE
+                     |
+                     v
+            DATA PREPROCESSING
+                     |
+                     v
+            FEATURE ENGINEERING
+                     |
+                     v
+             MODEL TRAINING
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+        LSTM        GRU    TRANSFORMER
+          |          |          |
+          +----------+----------+
+                     |
+                     v
+              HYBRID MODELS
+                     |
+                     v
+           MODEL VALIDATION
+                     |
+                     v
+              MODEL REGISTRY
+                     |
+                     v
+             AI PREDICTION
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+       FORECAST   REGIME      RISK
+       OUTPUT   CLASSIFICATION ANALYSIS
+          |          |          |
+          +----------+----------+
+                     |
+                     v
+             TRADING DASHBOARD
 ```
-├── Proyecto_IA_III_Final (1).ipynb   # Main implementation (Colab notebook export)
+
+---
+
+## Supported Assets and Timeframes
+
+### Cryptocurrency Assets
+
+| Symbol  | Cryptocurrency |
+|---------|----------------|
+| BTCUSDT |    Bitcoin     |
+| ETHUSDT |    Ethereum    |
+| BNBUSDT |      BNB       |
+
+### Market Timeframes
+
+| Timeframe | Description |
+|-----------|-------------------|
+| 15m | Short-term market analysis |
+| 1h | Intraday market analysis |
+| 4h | Medium-term market analysis |
+| 1d | Long-term market analysis |
+
+### Prediction Horizons
+
+- 5 minutes
+- 15 minutes
+- 30 minutes
+
+Prediction horizons and market candle timeframes are separate configuration parameters.
+
+---
+
+## Historical Data Management
+
+The platform includes a historical data management pipeline designed to collect and prepare cryptocurrency market data for model training.
+
+### Data Source
+
+- Binance public market data.
+- Binance historical archive: https://data.binance.vision/
+- Official repository: https://github.com/binance/binance-public-data
+
+### Data Processing Pipeline
+
+1. Download historical OHLCV market data.
+2. Validate timestamps and missing records.
+3. Remove duplicate and invalid observations.
+4. Prepare chronological datasets.
+5. Calculate technical indicators.
+6. Generate model input sequences.
+7. Create future price movement targets.
+8. Prepare training, validation, and testing datasets.
+
+Historical coverage begins from the earliest available data for each asset. Data is not fabricated for periods before an asset was listed.
+
+---
+
+## Feature Engineering
+
+The system can use market-derived features to represent price movements, volume behavior, momentum, and volatility.
+
+| Feature Category | Indicators |
+|---|---|
+| Price | Open, High, Low, Close |
+| Volume | Volume, Quote Volume, Trade Count |
+| Moving Averages | EMA 9, EMA 21, EMA 50, EMA 200 |
+| Trend | SMA 20, SMA 50 |
+| Momentum | RSI, MACD, ROC |
+| Volatility | ATR, Bollinger Bands, Rolling Volatility |
+| Market Strength | ADX, Stochastic |
+| Volume Analysis | OBV, VWAP, Taker Buy Volume Ratio |
+
+Feature selection and preprocessing are performed before training. Scaling parameters are fitted using training data to reduce data leakage.
+
+---
+
+## Model Training and Validation
+
+The Model Lab & Training Studio provides a centralized environment for managing model experiments and training configurations.
+
+### Training Configurations
+
+The platform supports:
+
+- 6 deep learning architectures
+- 3 cryptocurrency assets
+- 4 market timeframes
+
+This produces **72 possible model configurations**.
+
+Training jobs can be executed sequentially to manage available CPU, GPU, and memory resources.
+
+### Training Workflow
+
+1. Select cryptocurrency asset.
+2. Select model architecture.
+3. Select market timeframe.
+4. Load and validate historical data.
+5. Generate technical features and sequences.
+6. Configure model hyperparameters.
+7. Train the model.
+8. Evaluate validation performance.
+9. Save the trained checkpoint.
+10. Register the model for prediction.
+
+### Validation Strategy
+
+The training pipeline uses chronological data splitting rather than random shuffling.
+
+| Dataset | Allocation |
+|---|---:|
+| Training | 70% |
+| Validation | 15% |
+| Testing | 15% |
+
+The testing dataset is reserved for out-of-sample evaluation.
+
+---
+
+## AI Prediction Engine
+
+The AI Prediction module uses trained model checkpoints to generate cryptocurrency price forecasts.
+
+### Prediction Workflow
+
+1. Select a cryptocurrency asset.
+2. Select a trained model.
+3. Select the market timeframe.
+4. Select the prediction horizon.
+5. Load the matching model checkpoint.
+6. Prepare the latest completed market data.
+7. Run model inference.
+8. Display the predicted output and supporting market information.
+
+The model registry associates checkpoints with their corresponding asset, architecture, market timeframe, feature configuration, and model version.
+
+Only compatible, successfully loaded checkpoints should be used for inference.
+
+---
+
+## Market Intelligence and Risk Assessment
+
+The platform is designed to provide additional market insights beyond price forecasting.
+
+### Market Regime Classification
+
+Analyze market behavior and identify conditions such as:
+
+- Bullish market
+- Bearish market
+- Sideways market
+- High-volatility market
+- Low-volatility market
+
+### Risk Assessment
+
+Evaluate market conditions using:
+
+- Historical volatility
+- Predicted price movement
+- Price momentum
+- Trend strength
+- Model prediction confidence
+
+### Trading Signals
+
+The platform can present analytical signals based on model predictions and market conditions.
+
+These signals are intended for research and decision support. They do not guarantee profitable trades.
+
+---
+
+## Dashboard Modules
+
+| Module | Function |
+|---|---|
+| Market Overview | View cryptocurrency market information |
+| AI Prediction | Generate model-based price forecasts |
+| Model Lab & Training Studio | Train, validate, and manage models |
+| Market Regime | Analyze market conditions |
+| Technical Analysis | Explore technical indicators |
+| Trading Signals | Display model-driven analytical signals |
+| Volatility & Risk | Evaluate volatility and market risk |
+| Data Explorer | Inspect historical market data |
+| Settings | Manage application configuration |
+
+---
+
+## Technology Stack
+
+### Frontend
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Charting and visualization libraries
+
+### Backend
+
+- Python
+- FastAPI
+- SQLite
+- REST API
+
+### Artificial Intelligence and Machine Learning
+
+- PyTorch
+- NumPy
+- Pandas
+- Scikit-learn
+- Technical analysis indicators
+
+### Market Data
+
+- Binance REST API
+- Binance Public Data Archive
+
+### Development Tools
+
+- Visual Studio Code
+- Git
+- GitHub
+- Windows 11
+
+---
+
+## Project Structure
+
+```text
+LSTM-Trade-Transformer/
+│
+├── TradeFormer-AI/
+│   ├── backend/
+│   ├── frontend/
+│   ├── data/
+│   │   └── historical/
+│   │       └── binance_vision/
+│   │
+│   ├── docs/
+│   ├── models/
+│   │   └── registry/
+│   │
+│   ├── scripts/
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── README.md
+│   ├── install.bat
+│   └── run.bat
+│
+├── .gitignore
+├── LICENSE
 ├── README.md
-└── A Hybrid LSTM-Transformer Approach for Cryptocurrency Price Forecasting.pdf
+└── run_pipeline.py
 ```
 
-The main script covers the full pipeline end-to-end:
-
-1. Data extraction and feature engineering
-2. Dimensionality reduction via XGBoost + SHAP
-3. Walk-forward data splitting
-4. Model definitions (Hybrid LSTM-Transformer, Hybrid GRU-Transformer, baselines)
-5. DVA loss function
-6. Training loop with walk-forward validation
-7. Evaluation and visualization
+Generated datasets, private configuration files, temporary outputs, and large model artifacts should be managed separately from source code.
 
 ---
 
-## 🧰 Dependencies
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
-pip install torch pandas numpy yfinance pandas-ta scikit-learn xgboost shap matplotlib seaborn statsmodels
+git clone https://github.com/sathyad262/LSTM-Trade-Transformer.git
 ```
 
-| Library | Purpose |
-|---------|---------|
-| `torch` | Model definition and training |
-| `yfinance` | Market data extraction |
-| `pandas-ta` | Technical indicator computation |
-| `xgboost` + `shap` | Feature selection via SHAP importance |
-| `scikit-learn` | Preprocessing scalers and metrics |
-| `statsmodels` | PACF computation for context autotuning |
-
----
-
-## 🚀 Usage
-
-The project is designed to run in **Google Colab** (GPU recommended). Open the notebook link or run the exported script:
+### 2. Navigate to the Project
 
 ```bash
-python proyecto_ia_iii_final.py
+cd LSTM-Trade-Transformer
 ```
 
-The pipeline will automatically:
-- Download multi-asset, multi-timeframe data from Yahoo Finance
-- Compute technical indicators and scale features
-- Select features via XGBoost + SHAP
-- Train and evaluate all model variants under walk-forward validation
-- Output RMSE, MAE, MAPE, and MDA metrics per timeframe
+### 3. Install Dependencies
 
-> ⚠️ Yahoo Finance free-tier limits: ~3118 daily, ~15316 hourly, and ~5413 15-minute candles for BTC-USD.
+Run the installation script on Windows:
 
----
-
-## 📐 Methodology
-
-### Data & Features
-
-- **Target:** BTC-USD Close price (log-returns)
-- **Macro:** S&P 500, NASDAQ, VIX, US Dollar Index, US 10Y Treasury Yield
-- **Commodities:** Gold, Crude Oil
-- **Crypto context:** Ethereum (ETH-USD)
-- **Technical indicators:** SMA-200, EMA-9/200, VWAP, RSI-14, MACD, MFI-60, WaveTrend (WT1/WT2)
-
-### Scaling Protocol
-
-| Feature Group | Scaler |
-|--------------|--------|
-| BTC Close, Volume, Equities, Forex, ETH, Trend indicators | StandardScaler |
-| VIX, Crude Oil, MACD | RobustScaler |
-| RSI, MFI, WaveTrend | MinMaxScaler \[-1, 1\] |
-
-### DVA Loss Function
-
-$$\mathcal{L}_{DVA}(y, \hat{y}) = \mathcal{L}_{Huber}(y, \hat{y};\delta) + \lambda \mathcal{L}_{dir}(y, \hat{y})$$
-
-where the directional penalty term is:
-
-$$\mathcal{L}_{dir}(y, \hat{y}) = \frac{1}{H}\sum_{h=1}^{H} \max\left(0, -(\hat{y}_h \cdot \text{sgn}(y_h))\right)$$
-
-With dynamic VIX scaling:
-
-$$\lambda_t = \lambda_{base} + VIX_{gt} \cdot (\lambda_{max} - \lambda_{base})$$
-
-### Walk-Forward Validation
-
-- **Initial warm-up:** 70% of data (primary train set)
-- **Fine-tuning:** 15% (2nd train / recalibration)
-- **Test:** 15% (blind, out-of-sample)
-- Scalers are **re-fit** at each forward step to prevent look-ahead bias.
-
----
-
-## 📈 Live Backtesting (TradingView)
-
-The directional signals were exported as Pine Script strategies for realistic backtesting with 0.1% maker/taker commissions:
-
-- **Bitcoin Daily:** https://es.tradingview.com/script/maAO3eJi/
-- **Ethereum:** https://es.tradingview.com/script/gOE57uUb/
-
-> Note: While MDA > 50% confirms a statistically quantified edge, backtesting with transaction costs yielded negative net returns — highlighting that directional accuracy alone is not sufficient for profitability without an advanced execution strategy.
-
----
-
-## ⚙️ Hyperparameters
-
-| Category | Parameter | Value |
-|---------|----------|-------|
-| Architecture | Model Dimension ($d_{model}$) | 32 |
-| | Attention Heads | 4 |
-| | Recurrent Hidden Size | 16 |
-| | Dropout Rate | 0.2 |
-| Optimization | Optimizer | Adam |
-| | Base Learning Rate | 0.001 |
-| | Weight Decay (L2) | 1e-4 |
-| | Batch Size | 64 |
-| | Epochs | 50 |
-| DVA Loss | Huber Delta ($\delta$) | 1.0 |
-| | Base Penalty ($\lambda_{base}$) | 0.1 |
-| | Max Penalty ($\lambda_{max}$) | 1.5 |
-
----
-
-## 🔬 Ablation Studies
-
-| Experiment | Key Finding |
-|-----------|------------|
-| Heuristic sequence length (14→60) | Longer context reduces RMSE; peak MDA at S=30 |
-| Dynamic VIX-Adjusted Loss | Higher MDA at cost of slightly higher RMSE — favorable trade-off |
-| PACF Autotuning (Box-Jenkins) | Data-driven window selection further improves MDA and eliminates heuristic bias |
-| Sinusoidal vs. Learnable PE | Sinusoidal encoding proved more robust across timeframes |
-| Cross-asset generalization | Significant MDA degradation on ETH and SOL due to higher idiosyncratic volatility |
-
----
-
-## 📄 Paper
-
-This work was submitted as a research paper following the **CVPR 2026** format. If you use this code or methodology, please cite:
-
-```bibtex
-@article{aguilar2025hybridlstm,
-  title     = {A Hybrid LSTM-Transformer Approach for Cryptocurrency Price Forecasting},
-  author    = {Aguilar Navas, Daniel and Camargo L\'opez, Ivan Augusto and Linares Rojas, Nicolas},
-  institution = {Universidad Industrial de Santander (UIS)},
-  year      = {2025}
-}
+```bash
+TradeFormer-AI\install.bat
 ```
 
+Alternatively, install the backend and frontend dependencies according to their respective project configuration files.
+
+### 4. Configure Environment Variables
+
+Create a local `.env` file using `.env.example` as a reference.
+
+Do not commit API secrets or private credentials.
+
+### 5. Run the Application
+
+```bash
+TradeFormer-AI\run.bat
+```
+
+Follow the terminal instructions to access the frontend and backend services.
+
 ---
 
-## 🛣️ Future Work
+## Hardware and Performance
 
-- **Long-Range Attention:** Explore Informer or Sparse Attention variants for processing high-frequency intra-minute ticks without quadratic memory overhead.
-- **Sentiment Integration:** Incorporate NLP-based sentiment extraction from social media and macroeconomic event parsing.
-- **Microstructural Data:** Integrate Limit Order Book (LOB) snapshots and liquidation cluster data for an institutional-grade informational edge.
+The application is designed to support development and experimentation on consumer hardware.
+
+| Component | Development Configuration |
+|---|---|
+| Operating System | Windows 11 |
+| Processor | Intel Core i5 |
+| GPU | NVIDIA RTX 2050 |
+| GPU Acceleration | CUDA, when supported by the installed PyTorch build |
+| Memory | 8 GB RAM |
+
+Training performance depends on dataset size, sequence length, batch size, model architecture, and available hardware resources.
 
 ---
 
-## 📜 License
+## Evaluation Metrics
 
-This project is for academic and research purposes. See individual library licenses for dependency terms.
-=======
-# LSTM-Trade-Transformer
-AI-powered cryptocurrency trading platform using LSTM, GRU, and Transformer models for market analysis, multi-horizon price forecasting, automated training, risk assessment, and intelligent trading signals with Binance integration.
->>>>>>> origin/main
+Model performance should be evaluated using appropriate forecasting and classification metrics.
+
+| Metric | Purpose |
+|---|---|
+| MAE | Mean Absolute Error |
+| RMSE | Root Mean Squared Error |
+| MAPE | Mean Absolute Percentage Error |
+| Directional Accuracy | Correctness of predicted price direction |
+| Precision | Quality of positive classifications |
+| Recall | Coverage of positive classifications |
+| F1-Score | Balance between precision and recall |
+
+Actual experimental results should be reported only after successful model evaluation on held-out data.
+
+---
+
+## Research and Project Objectives
+
+The main objectives of LSTM Trade Transformer are:
+
+1. Develop a hybrid deep learning framework for cryptocurrency market analysis.
+2. Compare recurrent neural networks and Transformer-based architectures.
+3. Explore combinations of LSTM, GRU, and Transformer models.
+4. Support multi-asset and multi-timeframe analysis.
+5. Implement automated historical data preparation and model training.
+6. Generate multi-horizon price forecasts.
+7. Integrate market regime classification and risk assessment.
+8. Build an interactive platform for cryptocurrency market intelligence.
+
+---
+
+## Future Enhancements
+
+- Advanced attention mechanisms for time-series forecasting.
+- Market microstructure and order-book feature integration.
+- Sentiment analysis using cryptocurrency news and social media.
+- Improved market regime detection.
+- Walk-forward model evaluation and automated retraining.
+- Portfolio-level risk analysis.
+- Paper trading and strategy backtesting.
+- Model explainability using SHAP and feature importance.
+
+---
+
+## Disclaimer
+
+LSTM Trade Transformer is an academic and research-oriented project. Its forecasts and trading signals are experimental outputs generated by machine learning models.
+
+Cryptocurrency markets are highly volatile. Predictions are not guaranteed to be accurate, and the platform should not be considered financial advice or an automated guarantee of investment returns.
+
+---
+
+## License
+
+This project is distributed under the MIT License. See the `LICENSE` file for details.
+
+---
+
+## Author
+
+**Sathya D.**
+
+GitHub: https://github.com/sathyad262
+
+**LSTM Trade Transformer — Intelligent Market Insights. Hybrid Deep Learning. Risk-Aware Trading.**

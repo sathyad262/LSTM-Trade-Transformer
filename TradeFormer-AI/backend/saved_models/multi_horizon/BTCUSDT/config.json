@@ -1,0 +1,291 @@
+{
+  "symbol": "BTCUSDT",
+  "model_name": "Hybrid Transformer-LSTM Multi-Horizon",
+  "model_version": "1.0.0",
+  "data_timeframe": "1m",
+  "horizons_minutes": [
+    5,
+    15,
+    30
+  ],
+  "seq_len": 60,
+  "input_dim": 16,
+  "feature_names": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "volume",
+    "log_return",
+    "rsi_14",
+    "macd",
+    "ema_9",
+    "ema_21",
+    "sma_20",
+    "atr_14",
+    "bb_width",
+    "obv",
+    "volume_change_pct",
+    "rolling_volatility"
+  ],
+  "architecture": {
+    "d_model": 32,
+    "num_heads": 4,
+    "num_encoder_layers": 2,
+    "lstm_hidden_size": 16,
+    "lstm_layers": 2,
+    "dropout": 0.2,
+    "parameter_count": 43971
+  },
+  "training": {
+    "epochs_configured": 50,
+    "epochs_trained": 9,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "huber_delta": 1.0,
+    "weights": {
+      "w5": 0.3333333333333333,
+      "w15": 0.3333333333333333,
+      "w30": 0.3333333333333333
+    },
+    "best_val_loss": 0.336488,
+    "final_train_loss": 0.272695,
+    "final_val_loss": 0.550288,
+    "training_seconds": 197.93,
+    "device": "cpu",
+    "trained_at": "2026-12-03T09:50:32.391187+00:00",
+    "train_sequences": 1621,
+    "val_sequences": 337,
+    "test_sequences": 367,
+    "clean_report": {
+      "initial_rows": 2499,
+      "duplicates_removed": 0,
+      "final_feature_rows": 2474,
+      "missing_candles": 0,
+      "gap_events": 0,
+      "max_gap_candles": 0
+    }
+  },
+  "metrics": {
+    "validation": {
+      "5m": {
+        "mae": 57.8429,
+        "rmse": 72.6648,
+        "directional_accuracy": 44.21,
+        "mae_return_bps": 9.76,
+        "n_samples": 337
+      },
+      "15m": {
+        "mae": 94.678,
+        "rmse": 119.2075,
+        "directional_accuracy": 48.07,
+        "mae_return_bps": 15.97,
+        "n_samples": 337
+      },
+      "30m": {
+        "mae": 150.6363,
+        "rmse": 183.3382,
+        "directional_accuracy": 48.66,
+        "mae_return_bps": 25.4,
+        "n_samples": 337
+      }
+    },
+    "test": {
+      "5m": {
+        "mae": 131.6149,
+        "rmse": 182.9793,
+        "directional_accuracy": 35.69,
+        "mae_return_bps": 23.0,
+        "n_samples": 367
+      },
+      "15m": {
+        "mae": 279.1315,
+        "rmse": 366.7409,
+        "directional_accuracy": 23.71,
+        "mae_return_bps": 48.78,
+        "n_samples": 367
+      },
+      "30m": {
+        "mae": 482.0981,
+        "rmse": 616.5095,
+        "directional_accuracy": 15.53,
+        "mae_return_bps": 84.35,
+        "n_samples": 367
+      }
+    },
+    "walk_forward": {
+      "n_folds": 3,
+      "folds": [
+        {
+          "fold": 1,
+          "train_samples": 1053,
+          "val_samples": 172,
+          "test_samples": 366,
+          "best_val_loss": 0.401469,
+          "test_metrics": {
+            "5m": {
+              "mae": 66.5401,
+              "rmse": 86.2705,
+              "directional_accuracy": 54.37,
+              "mae_return_bps": 11.16,
+              "n_samples": 366
+            },
+            "15m": {
+              "mae": 120.3537,
+              "rmse": 150.8879,
+              "directional_accuracy": 57.38,
+              "mae_return_bps": 20.17,
+              "n_samples": 366
+            },
+            "30m": {
+              "mae": 176.1606,
+              "rmse": 212.1071,
+              "directional_accuracy": 51.64,
+              "mae_return_bps": 29.52,
+              "n_samples": 366
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_samples": 1364,
+          "val_samples": 227,
+          "test_samples": 366,
+          "best_val_loss": 0.336627,
+          "test_metrics": {
+            "5m": {
+              "mae": 58.1925,
+              "rmse": 72.9792,
+              "directional_accuracy": 45.08,
+              "mae_return_bps": 9.82,
+              "n_samples": 366
+            },
+            "15m": {
+              "mae": 97.9469,
+              "rmse": 124.2505,
+              "directional_accuracy": 48.91,
+              "mae_return_bps": 16.52,
+              "n_samples": 366
+            },
+            "30m": {
+              "mae": 153.277,
+              "rmse": 192.9948,
+              "directional_accuracy": 50.55,
+              "mae_return_bps": 25.84,
+              "n_samples": 366
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_samples": 1675,
+          "val_samples": 282,
+          "test_samples": 366,
+          "best_val_loss": 0.287205,
+          "test_metrics": {
+            "5m": {
+              "mae": 130.9162,
+              "rmse": 181.9501,
+              "directional_accuracy": 42.35,
+              "mae_return_bps": 22.86,
+              "n_samples": 366
+            },
+            "15m": {
+              "mae": 272.3591,
+              "rmse": 361.1284,
+              "directional_accuracy": 38.52,
+              "mae_return_bps": 47.57,
+              "n_samples": 366
+            },
+            "30m": {
+              "mae": 458.3411,
+              "rmse": 594.3634,
+              "directional_accuracy": 30.87,
+              "mae_return_bps": 80.14,
+              "n_samples": 366
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "5m": {
+          "mae": 85.2163,
+          "rmse": 113.7333,
+          "directional_accuracy": 47.27
+        },
+        "15m": {
+          "mae": 163.5532,
+          "rmse": 212.0889,
+          "directional_accuracy": 48.27
+        },
+        "30m": {
+          "mae": 262.5929,
+          "rmse": 333.1551,
+          "directional_accuracy": 44.35
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.386254,
+      "val_loss": 0.336488,
+      "lr": 0.001
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.361507,
+      "val_loss": 0.341255,
+      "lr": 0.001
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.349227,
+      "val_loss": 0.379906,
+      "lr": 0.001
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.329321,
+      "val_loss": 0.416665,
+      "lr": 0.001
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.314917,
+      "val_loss": 0.468502,
+      "lr": 0.0005
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.298911,
+      "val_loss": 0.458944,
+      "lr": 0.0005
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.287071,
+      "val_loss": 0.472799,
+      "lr": 0.0005
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.28562,
+      "val_loss": 0.449341,
+      "lr": 0.0005
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.272695,
+      "val_loss": 0.550288,
+      "lr": 0.00025
+    }
+  ],
+  "artifacts": {
+    "weights_path": "C:\\Users\\Sathya D\\Desktop\\LSTM Trade Transformer\\TradeFormer-AI\\backend\\saved_models\\multi_horizon\\BTCUSDT\\model_weights.pt",
+    "scaler_path": "C:\\Users\\Sathya D\\Desktop\\LSTM Trade Transformer\\TradeFormer-AI\\backend\\saved_models\\multi_horizon\\BTCUSDT\\feature_scaler.pkl",
+    "config_path": "C:\\Users\\Sathya D\\Desktop\\LSTM Trade Transformer\\TradeFormer-AI\\backend\\saved_models\\multi_horizon\\BTCUSDT\\config.json"
+  }
+}

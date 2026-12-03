@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Data, Databases & Model Binaries
+data/historical/*.csv
+data/historical/*.parquet
+data/processed/*.csv
+data/processed/*.parquet
+data/database/*.db
+data/database/*.db-*
+backend/saved_models/*.pt
+backend/saved_models/*.pth
+backend/saved_models/*.pkl
+backend/saved_models/*.joblib
+backend/saved_models/*.json
+logs/
+*.log
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

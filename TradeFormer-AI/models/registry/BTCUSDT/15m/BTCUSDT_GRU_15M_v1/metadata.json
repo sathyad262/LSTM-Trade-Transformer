@@ -1,0 +1,141 @@
+{
+  "checkpoint_id": "BTCUSDT_GRU_15M_v1",
+  "version": "v1",
+  "version_num": 1,
+  "asset": "BTCUSDT",
+  "model_key": "gru",
+  "architecture": "Standalone GRU",
+  "market_timeframe": "15m",
+  "model_config": {
+    "d_model": 32,
+    "num_heads": 4,
+    "hidden_size": 16,
+    "dropout": 0.2
+  },
+  "feature_names": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "candle_body",
+    "upper_wick",
+    "lower_wick",
+    "log_return",
+    "rsi_14",
+    "macd",
+    "macd_signal",
+    "macd_hist",
+    "ema_9_dist",
+    "ema_21_dist",
+    "ema_50_dist",
+    "ema_200_dist",
+    "sma_20_dist",
+    "sma_50_dist",
+    "bb_upper_dist",
+    "bb_lower_dist",
+    "atr_14",
+    "adx_14",
+    "stoch_k",
+    "roc_12",
+    "obv_pct_change",
+    "vwap_dist",
+    "volume",
+    "quote_volume",
+    "volume_change_pct",
+    "num_trades",
+    "taker_buy_ratio",
+    "rolling_std_20",
+    "realized_vol_20",
+    "atr_pct",
+    "bb_width"
+  ],
+  "input_dim": 35,
+  "sequence_length": 60,
+  "forecast_horizons": [
+    5,
+    15,
+    30
+  ],
+  "dataset_version": "204c382f90",
+  "training_date_range": {
+    "start": "1970-01-01",
+    "end": "1970-01-01"
+  },
+  "validation_metrics": {
+    "mae": 97.5382,
+    "rmse": 156.164,
+    "mape": 0.1192,
+    "r2": 0.98537,
+    "mda": 50.51,
+    "regime_accuracy": 41.82,
+    "precision": 38.8,
+    "recall": 38.95,
+    "f1_score": 37.92,
+    "n_samples": 495
+  },
+  "test_metrics": {
+    "mae": 104.3433,
+    "rmse": 161.6272,
+    "mape": 0.1315,
+    "r2": 0.98846,
+    "mda": 49.49,
+    "regime_accuracy": 38.79,
+    "precision": 35.41,
+    "recall": 38.15,
+    "f1_score": 35.17,
+    "n_samples": 495
+  },
+  "horizon_metrics": {
+    "validation": {
+      "5m": {
+        "mae": 34.3312,
+        "rmse": 54.7894,
+        "directional_accuracy": 49.29,
+        "n_samples": 495
+      },
+      "15m": {
+        "mae": 98.2008,
+        "rmse": 156.5357,
+        "directional_accuracy": 46.67,
+        "n_samples": 495
+      },
+      "30m": {
+        "mae": 142.5012,
+        "rmse": 217.7429,
+        "directional_accuracy": 50.91,
+        "n_samples": 495
+      }
+    },
+    "test": {
+      "5m": {
+        "mae": 36.7219,
+        "rmse": 57.0308,
+        "directional_accuracy": 48.69,
+        "n_samples": 495
+      },
+      "15m": {
+        "mae": 104.7035,
+        "rmse": 162.1573,
+        "directional_accuracy": 48.08,
+        "n_samples": 495
+      },
+      "30m": {
+        "mae": 154.89,
+        "rmse": 241.2006,
+        "directional_accuracy": 48.28,
+        "n_samples": 495
+      }
+    }
+  },
+  "parameter_count": 14828,
+  "device": "cpu",
+  "training_seconds": 359.71,
+  "training_timestamp": "2026-12-03T11:49:51.466131+00:00",
+  "sha256_weights": "1c26b318bf32c0f9977bae59aaf947d50f6e06477f16e37794f0f0d9a9420a41",
+  "sha256_scaler": "036e30ae34c3ed93b8cfd425c0c63191da0d9b7b26cf261761c3977be2bf6e5e",
+  "checkpoint_dir": "C:\\Users\\Sathya D\\Desktop\\LSTM Trade Transformer\\TradeFormer-AI\\models\\registry\\BTCUSDT\\15m\\BTCUSDT_GRU_15M_v1",
+  "weights_path": "C:\\Users\\Sathya D\\Desktop\\LSTM Trade Transformer\\TradeFormer-AI\\models\\registry\\BTCUSDT\\15m\\BTCUSDT_GRU_15M_v1\\weights.pt",
+  "scaler_path": "C:\\Users\\Sathya D\\Desktop\\LSTM Trade Transformer\\TradeFormer-AI\\models\\registry\\BTCUSDT\\15m\\BTCUSDT_GRU_15M_v1\\feature_scaler.pkl",
+  "metadata_path": "C:\\Users\\Sathya D\\Desktop\\LSTM Trade Transformer\\TradeFormer-AI\\models\\registry\\BTCUSDT\\15m\\BTCUSDT_GRU_15M_v1\\metadata.json",
+  "inference_latency_ms": 21.27
+}
